@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup ShimLab skills"
+  short_description: "Configure slides, meeting-notes and getpaper by interview"
+policy:
+  allow_implicit_invocation: false

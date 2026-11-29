@@ -1,0 +1,16 @@
+{
+  "name": "shimlab-skills",
+  "version": "0.1.0",
+  "description": "Shim Group agent skills: Marp slide decks from Markdown notes, meeting notes from transcripts into Notion, and arXiv paper import.",
+  "author": {
+    "name": "Ashton Lu"
+  },
+  "repository": "https://github.com/AshtonLu2006/shimlab-skills",
+  "keywords": ["slides", "marp", "meeting-notes", "notion", "arxiv", "obsidian", "research"],
+  "skills": [
+    "./skills/setup-shimlab-skills",
+    "./skills/slides",
+    "./skills/meeting-notes",
+    "./skills/getpaper"
+  ]
+}
