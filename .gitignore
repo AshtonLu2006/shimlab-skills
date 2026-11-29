@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Example decks: keep the Marp source, the HTML and image edits; the PDF and plain asset copies are rebuilt.
+skills/slides/examples/*/outputs/slides/*/*.pdf
+skills/slides/examples/*/outputs/slides/*/assets/*
+!skills/slides/examples/*/outputs/slides/*/assets/*-edit-*

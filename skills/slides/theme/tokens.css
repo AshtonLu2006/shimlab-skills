@@ -1,0 +1,43 @@
+/* @theme tokens */
+/* generated-by: build-slide-theme 1.0.0 from palette.md. Do not edit: change the
+   palette, then run python3 scripts/build-slide-theme.py. */
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-text: #1D1D1F;
+  --color-h1: #1D1D1F;
+  --color-h2: #1D1D1F;
+  --color-muted: #6C6C70;
+  --color-border: #6C6C70;
+  --color-accent-1: #0088FF;
+  --color-divider-faint: #CCE7FF;
+  --color-divider-deep: #0066CC;
+  --color-accent-2: #FF383C;
+  --color-accent-3: #34C759;
+  --code-keyword: #D73A49;
+  --code-function: #6F42C1;
+  --code-constant: #005CC5;
+  --code-string: #032F62;
+  --code-builtin: #E36209;
+  --code-comment: #6A737D;
+  --code-tag: #22863A;
+  --font-sans: "IBM Plex Sans", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+  --size-h1: 48pt;
+  --size-h2: 28pt;
+  --size-body: 16pt;
+  --size-caption: 12pt;
+  --size-footnote: 12pt;
+  --size-code: 13pt;
+  --size-slide-number: 11pt;
+  --weight-heading: 600;
+  --weight-bold: 600;
+  --weight-accent: 700;
+  --line-divider: 1.25px;
+  --divider-thickness: 5px;
+  --divider-gap: 10px;
+  --divider-share-faint: 75;
+  --divider-share-accent: 17;
+  --divider-share-deep: 6;
+}

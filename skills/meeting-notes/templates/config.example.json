@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "user_name": "Bob Builder",
+  "timezone": "Australia/Melbourne",
+  "source": "wispr",
+  "local": {
+    "transcripts_dir": "/absolute/path/to/transcripts"
+  },
+  "sink": "notion",
+  "notion": {
+    "parent_page": "<Meeting Notes page id>",
+    "index_data_source": "collection://<index data source id>",
+    "run_log_page": "<Run Log page id>"
+  },
+  "batch": {
+    "lookback_days": 8,
+    "git_push": false
+  }
+}

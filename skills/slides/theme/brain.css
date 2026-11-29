@@ -1,0 +1,635 @@
+/* @theme brain */
+/*
+  Hand-written. Every colour, font, size and weight is a var() from tokens.css, which
+  tools/build-slide-theme.py generates from meta/slides/palette.md; change the palette
+  there, not here. The rules this file enforces are listed in palette.md.
+
+  Flat CSS only, no nesting: the Obsidian Marp plugin bundles Marpit 2.6, which cannot
+  parse it. The two imports must stay above every rule.
+*/
+@import 'tokens';
+@import 'brain-fonts';
+
+/* ---------------------------------------------------------------- slide */
+
+section {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  padding: 56px 72px 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  letter-spacing: 0;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A footer adds a line at the bottom, so content stops higher. */
+section[data-footer] {
+  padding-bottom: 108px;
+}
+
+/* ------------------------------------------------------------- headings */
+
+section h1,
+section h2,
+section h3 {
+  margin: 0;
+  font-weight: var(--weight-heading);
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+section h1 {
+  font-size: var(--size-h1);
+  line-height: 1.12;
+  color: var(--color-h1);
+}
+
+section h2 {
+  font-size: var(--size-h2);
+  line-height: 1.22;
+  color: var(--color-h2);
+  margin-bottom: 24px;
+}
+
+/* The heading divider (palette.md rule 1): three bars across the content width under
+   every slide heading, faint, accent 1 and deep, in the divider-share proportions.
+   Only content slides have an h2, so cover, section and end slides never get it.
+   One gradient with hard colour stops, so each bar is a solid colour and the gaps are
+   transparent; it follows the heading when the heading wraps. */
+section h2::after {
+  content: "";
+  display: block;
+  /* drawn 4x tall and scaled to a quarter so a fractional thickness stays exact in the
+     PDF (Chrome snaps box heights to whole pixels); the negative margin returns the
+     unused height */
+  height: calc(var(--divider-thickness) * 4);
+  margin-top: 14px;
+  margin-bottom: calc(var(--divider-thickness) * -3);
+  transform: scaleY(0.25);
+  transform-origin: top;
+}
+
+/* The three bars themselves, shared by the heading divider and the cover and end-slide
+   title line. */
+section h2::after,
+section.cover hr,
+section.end hr {
+  --dv-total: calc(var(--divider-share-faint) + var(--divider-share-accent) + var(--divider-share-deep));
+  --dv-span: calc(100% - 2 * var(--divider-gap));
+  --dv-a: calc(var(--dv-span) * var(--divider-share-faint) / var(--dv-total));
+  --dv-b: calc(var(--dv-a) + var(--divider-gap));
+  --dv-c: calc(var(--dv-b) + var(--dv-span) * var(--divider-share-accent) / var(--dv-total));
+  --dv-d: calc(var(--dv-c) + var(--divider-gap));
+  background: linear-gradient(to right,
+    var(--color-divider-faint) 0 var(--dv-a),
+    transparent var(--dv-a) var(--dv-b),
+    var(--color-accent-1) var(--dv-b) var(--dv-c),
+    transparent var(--dv-c) var(--dv-d),
+    var(--color-divider-deep) var(--dv-d) 100%);
+}
+
+/* A label inside a column: body size, heading weight. */
+section h3 {
+  font-size: var(--size-body);
+  line-height: 1.45;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+/* ----------------------------------------------------------------- text */
+
+section p {
+  margin: 0 0 12px;
+}
+
+section strong {
+  font-weight: var(--weight-bold);
+}
+
+section em {
+  font-style: italic;
+}
+
+/* ==highlight== in a note becomes <mark>: the only blue on a slide, always bold. */
+section mark {
+  background: none;
+  color: var(--color-accent-1);
+  font-weight: var(--weight-accent);
+}
+
+section a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+section sup {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+/* ---------------------------------------------------------------- lists */
+
+section ul,
+section ol {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+}
+
+section ul,
+section ul ul,
+section ul ul ul {
+  list-style-type: disc;
+}
+
+section li {
+  margin: 0 0 6px;
+}
+
+section li::marker {
+  color: var(--color-text);
+}
+
+section li > ul,
+section li > ol {
+  margin: 6px 0 0;
+}
+
+/* ------------------------------------------------------------- dividers */
+
+/* Chrome snaps borders and box heights to whole pixels, so a 1.25px line would
+   print as 1px. A box four times as thick, scaled to a quarter, keeps the exact
+   width in the PDF; the negative margin returns the three quarters of layout
+   height the scaling leaves empty. */
+section hr {
+  width: 100%;
+  height: calc(var(--line-divider) * 4);
+  margin: 20px 0 calc(20px - var(--line-divider) * 3);
+  border: 0;
+  background: var(--color-border);
+  transform: scaleY(0.25);
+  transform-origin: top;
+}
+
+/* -------------------------------------------------------------- figures */
+
+/* The base figure, used by the table template: display: table makes the caption
+   exactly as wide as what it captions. Images are never enlarged past their own
+   resolution, cropped or stretched. */
+section figure {
+  display: table;
+  margin: 4px auto 0;
+  align-self: center;
+}
+
+section figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 440px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+section figcaption {
+  display: table-caption;
+  caption-side: bottom;
+  padding-top: 10px;
+  font-size: var(--size-caption);
+  line-height: 1.35;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+section figcaption strong {
+  font-weight: var(--weight-bold);
+}
+
+/* A caption written as markdown (blank lines inside <figcaption>, needed for maths
+   to render) arrives wrapped in a <p>. */
+section figcaption p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------- figure templates fit */
+
+/* In the figure, figure-pair, figure-side and two-column templates a figure takes
+   the height left under the heading and text, so the image scales down instead of
+   overflowing and text keeps its size. object-fit: scale-down draws the image at
+   its own size or smaller, never larger. */
+section.figure figure,
+section.figure-pair figure,
+section.figure-side figure,
+section.two-column figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+section.figure figure > img,
+section.figure-side figure > img,
+section.two-column figure > img {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-height: none;
+  object-fit: scale-down;
+  margin: 0;
+}
+
+/* Modifier: <!-- _class: figure fill --> lets a small image enlarge to the space
+   left. Off by default, since enlarging past an image's own pixels softens it. */
+section.figure.fill figure > img {
+  object-fit: contain;
+}
+
+section.figure figcaption,
+section.figure-pair figcaption,
+section.figure-side figcaption,
+section.two-column figcaption {
+  display: block;
+  flex: none;
+  max-width: 100%;
+}
+
+/* figure-pair: two labelled sub-figures share one caption. .subs is a size
+   container, so each image is capped by the space actually left (cqh, cqw); each
+   .sub is a table, so its label is exactly as wide as its image and starts at the
+   image's left edge. */
+section.figure-pair .subs {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: 40px;
+}
+
+section.figure-pair .sub {
+  display: table;
+}
+
+section.figure-pair .sub p {
+  display: table-caption;
+  caption-side: top;
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: var(--size-caption);
+  line-height: 1.35;
+  text-align: left;
+}
+
+section.figure-pair .sub img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(50cqw - 20px);
+  max-height: calc(100cqh - 28px);
+  margin: 0;
+}
+
+/* Three sub-figures: <div class="subs three">. */
+section.figure-pair .subs.three .sub img {
+  max-width: calc(33.333cqw - 27px);
+}
+
+/* -------------------------------------------------------------- columns */
+
+section .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+  align-items: start;
+  min-height: 0;
+}
+
+section .cols > div > :last-child {
+  margin-bottom: 0;
+}
+
+/* In two-column and figure-side the columns fill the height left, so a figure
+   inside a column can fit to it. */
+section.two-column .cols,
+section.figure-side .cols {
+  flex: 1 1 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+section.two-column .cols > div,
+section.figure-side .cols > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+section.figure-side .cols {
+  grid-template-columns: 5fr 7fr;
+}
+
+/* "safe" keeps the top of the text visible when it is taller than the column. */
+section.figure-side .cols > div:first-child {
+  justify-content: safe center;
+}
+
+/* A table inside a column keeps each cell on one line and uses tighter padding. */
+section .cols th,
+section .cols td {
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- tables */
+
+section table {
+  border-collapse: collapse;
+  margin: 4px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A full grid: every cell is outlined, so rows and columns read without shading. */
+section th,
+section td {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  background: none;
+  text-align: left;
+  vertical-align: top;
+}
+
+section thead th {
+  font-weight: var(--weight-heading);
+}
+
+/* ---------------------------------------------------------------- maths */
+
+section mjx-container[display="true"] {
+  display: block;
+  margin: 12px 0;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------- code */
+
+section code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+section pre {
+  margin: 4px 0 12px;
+  padding: 0 0 0 24px;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--size-code);
+  line-height: 1.5;
+  color: var(--color-text);
+  white-space: pre;
+}
+
+section pre code {
+  font-size: inherit;
+  background: none;
+  padding: 0;
+}
+
+/* Modifier for a slide that must hold long code: <!-- _class: two-column small-code -->.
+   The one sanctioned shrink; text elsewhere on the slide keeps its size. */
+section.small-code pre {
+  font-size: calc(var(--size-code) * 0.58);
+  line-height: 1.45;
+}
+
+/* Syntax colours follow highlight.js's github style, one token per class group.
+   Marp Core v5 moves to Shiki, which will need these selectors redone. */
+section pre [class^="hljs-"],
+section pre [class*=" hljs-"] {
+  color: var(--color-text);
+  font-style: normal;
+  font-weight: 400;
+}
+
+section pre .hljs-doctag,
+section pre .hljs-keyword,
+section pre .hljs-meta .hljs-keyword,
+section pre .hljs-template-tag,
+section pre .hljs-template-variable,
+section pre .hljs-type,
+section pre .hljs-variable.language_ {
+  color: var(--code-keyword);
+}
+
+section pre .hljs-title,
+section pre .hljs-title.class_,
+section pre .hljs-title.class_.inherited__,
+section pre .hljs-title.function_ {
+  color: var(--code-function);
+}
+
+section pre .hljs-attr,
+section pre .hljs-attribute,
+section pre .hljs-literal,
+section pre .hljs-meta,
+section pre .hljs-number,
+section pre .hljs-operator,
+section pre .hljs-variable,
+section pre .hljs-selector-attr,
+section pre .hljs-selector-class,
+section pre .hljs-selector-id {
+  color: var(--code-constant);
+}
+
+section pre .hljs-regexp,
+section pre .hljs-string,
+section pre .hljs-meta .hljs-string {
+  color: var(--code-string);
+}
+
+section pre .hljs-built_in,
+section pre .hljs-symbol {
+  color: var(--code-builtin);
+}
+
+section pre .hljs-comment,
+section pre .hljs-code,
+section pre .hljs-formula {
+  color: var(--code-comment);
+}
+
+section pre .hljs-name,
+section pre .hljs-quote,
+section pre .hljs-selector-tag,
+section pre .hljs-selector-pseudo {
+  color: var(--code-tag);
+}
+
+/* ------------------------------------------------ footnotes, footer, number */
+
+section .footnotes {
+  position: absolute;
+  left: 72px;
+  right: 160px;
+  bottom: 28px;
+  margin: 0;
+  font-size: var(--size-footnote);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+/* Footnotes stack directly above the footer when a deck has one. */
+section[data-footer] .footnotes {
+  bottom: 50px;
+}
+
+section footer {
+  position: absolute;
+  left: 72px;
+  right: 160px;
+  bottom: 28px;
+  margin: 0;
+  font-size: var(--size-footnote);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+section::after {
+  content: attr(data-marpit-pagination);
+  position: absolute;
+  right: 72px;
+  bottom: 28px;
+  /* Marpit's default gives this padding: inherit, which lifts it by the slide's
+     bottom padding. */
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--size-slide-number);
+  line-height: 1.35;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------- references */
+
+section.references p {
+  margin: 0 0 14px;
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+/* ------------------------------------------------------ acknowledgements */
+
+section.acknowledgements .people {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 56px;
+  margin-top: 8px;
+}
+
+section.acknowledgements .person img {
+  display: block;
+  height: 260px;
+  width: auto;
+}
+
+section.acknowledgements .person p {
+  margin: 10px 0 0;
+}
+
+section.acknowledgements .logo-stack {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  align-items: flex-start;
+}
+
+section.acknowledgements .logo-stack img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+/* ---------------------------------------------------------------- cover */
+
+section.cover,
+section.section {
+  justify-content: center;
+}
+
+/* The cover and end-slide title line: the heading divider's three bars, at its thickness. */
+section.cover hr,
+section.end hr {
+  height: calc(var(--divider-thickness) * 4);
+  margin: 28px 0 calc(20px - var(--divider-thickness) * 3);
+}
+
+section.cover p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------------ end */
+
+section.end .end-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 48px;
+  align-items: start;
+}
+
+section.end .contact p {
+  margin: 0 0 4px;
+  color: var(--color-muted);
+}
+
+section.end img.portrait {
+  display: block;
+  width: 320px;
+  height: 320px;
+}
+
+section.end .logos {
+  position: absolute;
+  left: 72px;
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  column-gap: 32px;
+}
+
+section.end .logos img {
+  display: block;
+  height: 72px;
+  width: auto;
+}
+
+/* The vertical rule between logos, <span class="rule"></span> in the end-slide
+   markup, matching the divider under the title. */
+section.end .logos .rule {
+  display: block;
+  width: calc(var(--line-divider) * 4);
+  height: 72px;
+  margin-right: calc(var(--line-divider) * -3);
+  background: var(--color-border);
+  transform: scaleX(0.25);
+  transform-origin: left;
+}

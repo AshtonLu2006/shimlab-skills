@@ -1,0 +1,16 @@
+{
+  "name": "shimlab-skills",
+  "owner": {
+    "name": "Ashton Lu"
+  },
+  "description": "Shim Group agent skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "shimlab-skills",
+      "source": "./",
+      "description": "Marp slide decks from Markdown notes, meeting notes from transcripts into Notion, and arXiv paper import, with a guided setup.",
+      "category": "productivity",
+      "keywords": ["slides", "meeting-notes", "arxiv", "research"]
+    }
+  ]
+}
