@@ -3,7 +3,10 @@ Version: As of 30/11/2026
 
 
 Agent skills for the Shim Group. Each skill teaches an AI agent (Claude Code, Codex or any agent that reads `SKILL.md` files) to do a particular research task.
+
 **Note: This is currently a work in progress and just a few skills that I thought may be helpful out of the box, please let me know via MS Teams if there are any bugs/suggested improvements you have for the skills - always eager to hear about more suggested improvements!**
+
+**Note 2: Currently each of these skills works for my specific Obsidian/Claude setup and I have tried to make the installation process as smooth as possible via a `setup` skill, but please let me know if there are steps of installation that are bugged/you have found a workaround and I will try implement the improvement**
 
 | Skill | What it does | Type |
 |---|---|---|
