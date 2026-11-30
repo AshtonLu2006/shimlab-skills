@@ -29,7 +29,7 @@ Bob the Builder · 29 November 2026 · Melbourne Integrative Genomics, The Unive
 
 - Daily output rose from 420 to 700 bricks across the week<sup>1</sup>
   - The Thursday jump follows the new mortar mixer
-- Wendy's crew started slower but <mark>caught up by Wednesday</mark>
+- Wendy's crew started slower but <mark>matched Bob's crew on Wednesday</mark>
 - Rain stopped no work this week
   - **Scoop** moved the spoil heap before the storm on Tuesday
 
@@ -42,7 +42,7 @@ Bob the Builder · 29 November 2026 · Melbourne Integrative Genomics, The Unive
 ## Bricks laid per day, by crew
 
 <figure>
-<img src="assets/showcase-fig-01.webp" alt="Bar chart of bricks laid Monday to Friday by two crews, both rising through the week">
+<img src="assets/showcase-fig-01.webp" alt="Bar chart of bricks laid Monday to Friday by two crews; both rise, and they are level on Wednesday">
 <figcaption>
 
 **Figure 1.** Bricks laid per day in week 7, split by crew.
@@ -88,9 +88,9 @@ Speaker note: say that Friday's count includes the garden wall.
 <div>
 
 - Safe load falls as the boom gets longer
-- Two of the three test lifts sat on the safe-load curve
-- The 15 m lift ran **close to the limit**
-- Lofty keeps every lift under the curve
+- Two of the three test lifts stayed under the safe-load curve
+- The 35 m lift went **over the limit**
+- It is reported as a near miss
 
 </div>
 <div>
@@ -182,10 +182,10 @@ def bricks_needed(area_m2, length=0.215, height=0.065, joint=0.01, waste=0.05):
 
 <!-- _class: figure -->
 
-## Site progress tracks the plan
+## Site progress runs a few points behind the plan
 
 <figure>
-<img src="assets/showcase-fig-05.webp" alt="Weekly percent complete rising from 8 to 88, just under the planned line">
+<img src="assets/showcase-fig-05.webp" alt="Weekly percent complete rising from 8 to 88, a few points under the planned line">
 <figcaption>
 
 **Figure 4.** Percent complete each week against the planned rate.
@@ -269,7 +269,7 @@ build-deck data (for the /slides skill; removed before rendering)
 {
   "generated-by": "build-deck 1.0.0",
   "source": "showcase.md",
-  "source-sha256": "ce47bc3aa396aec5a1f2b98ec49f97a1ea92720ab06588b451afb214be6a7b69",
+  "source-sha256": "8ad503604d5da354f3a0807e7e31925ffe2052e76de7e265032986cc5720e74e",
   "order": [
     "Cover",
     "Week 7 progress",
@@ -281,7 +281,7 @@ build-deck data (for the /slides skill; removed before rendering)
     "Materials used to date",
     "A wall needs bricks in proportion to its area",
     "The brick count in five lines of Python",
-    "Site progress tracks the plan",
+    "Site progress runs a few points behind the plan",
     "The crane lifts in three stages",
     "References",
     "Acknowledgements",
@@ -304,7 +304,7 @@ build-deck data (for the /slides skill; removed before rendering)
       "template": "figure",
       "modifiers": [],
       "alt": {
-        "bricks-per-day.png": "Bar chart of bricks laid Monday to Friday by two crews, both rising through the week"
+        "bricks-per-day.png": "Bar chart of bricks laid Monday to Friday by two crews; both rise, and they are level on Wednesday"
       }
     },
     "The town hall replaces the empty lot": {
@@ -338,11 +338,11 @@ build-deck data (for the /slides skill; removed before rendering)
       "template": "code",
       "modifiers": []
     },
-    "Site progress tracks the plan": {
+    "Site progress runs a few points behind the plan": {
       "template": "figure",
       "modifiers": [],
       "alt": {
-        "site-progress.png": "Weekly percent complete rising from 8 to 88, just under the planned line"
+        "site-progress.png": "Weekly percent complete rising from 8 to 88, a few points under the planned line"
       }
     },
     "The crane lifts in three stages": {
