@@ -1,7 +1,7 @@
 # Shim Lab Skills
 
 Agent skills for the Shim Group. Each skill teaches an AI agent (Claude Code, Codex or any agent that reads `SKILL.md` files) to do a particular research task.
-*Note: This is currently a work in progress and just a few skills that I thought may be helpful out of the box, please let me know via MS Teams if there are any bugs/suggested improvements you have for the skills - always eager to hear about more suggested improvements!*
+**Note: This is currently a work in progress and just a few skills that I thought may be helpful out of the box, please let me know via MS Teams if there are any bugs/suggested improvements you have for the skills - always eager to hear about more suggested improvements!**
 
 | Skill | What it does | Type |
 |---|---|---|
