@@ -5,7 +5,7 @@ Instructions for an agent working in this repository (editing the skills, not us
 ## Layout
 
 - `skills/<name>/` holds one skill in the Agent Skills format: `SKILL.md` (agent instructions), `README.md` (human docs), `setup.md` (read by `setup-shimlab-skills`), plus `scripts/`, `templates/`, `examples/`, `docs/` as needed. A skill folder is self-contained; reference its own files by path relative to the folder.
-- `.claude-plugin/plugin.json` lists every shipped skill; `.claude-plugin/marketplace.json` makes this repo its own marketplace. Run `claude plugin validate . --strict` after touching either.
+- `.claude-plugin/plugin.json` lists every shipped skill; `.claude-plugin/marketplace.json` makes this repo its own marketplace. Run `claude plugin validate .` after touching either. One warning is expected: the root `CLAUDE.md` is maintainer context, not shipped context.
 - `README.md` and `requirements.md` at the root are the human entry points.
 
 ## Rules

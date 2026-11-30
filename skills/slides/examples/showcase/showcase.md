@@ -19,7 +19,7 @@ title: Can we build it? Site report for the new town hall
 
 - Daily output rose from 420 to 700 bricks across the week[^log]
   - The Thursday jump follows the new mortar mixer
-- Wendy's crew started slower but ==caught up by Wednesday==
+- Wendy's crew started slower but ==matched Bob's crew on Wednesday==
 - Rain stopped no work this week
   - **Scoop** moved the spoil heap before the storm on Tuesday
 
@@ -40,9 +40,9 @@ Figure: Site plan before work began and with the finished town hall.
 ## Longer booms carry less
 
 - Safe load falls as the boom gets longer
-- Two of the three test lifts sat on the safe-load curve
-- The 15 m lift ran **close to the limit**
-- Lofty keeps every lift under the curve
+- Two of the three test lifts stayed under the safe-load curve
+- The 35 m lift went **over the limit**
+- It is reported as a near miss
 
 ![[crane-load.png]]
 Figure: Safe crane load against boom length, with this week's test lifts.
@@ -93,7 +93,7 @@ def bricks_needed(area_m2, length=0.215, height=0.065, joint=0.01, waste=0.05):
 
 `bricks_needed(12.5)` returns 778 for one side of the garden wall.
 
-## Site progress tracks the plan
+## Site progress runs a few points behind the plan
 
 ![[site-progress.png]]
 Figure: Percent complete each week against the planned rate.

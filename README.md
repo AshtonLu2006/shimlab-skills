@@ -13,14 +13,19 @@ You can also ask in your own words, for example "make slides from my group meeti
 
 ## Installation (3 steps)
 
-This repository is private. Before you start, make sure that you can open it on GitHub. Then make sure that git can read it: run `gh auth login`, or add an SSH key to your GitHub account.
+This repository is private. Before you start, do these steps:
+
+1. Make sure that you can open the repository on GitHub. If you cannot, ask Ashton for an invitation.
+2. Give git access to GitHub without a password prompt. Claude Code uses git, and git cannot ask you for a password during an install. Do one of these:
+   - Run `gh auth login`, then `gh auth setup-git`.
+   - Add an SSH key to your GitHub account and load it in `ssh-agent`.
 
 ### 1. Get the skills
 
-Use one method for each agent. If you use two methods for the same agent, you get each skill two times.
+Only the Claude Code method is tested. Use one method for each agent. If you use two methods for the same agent, you get each skill two times.
 
 <details>
-<summary><strong>Claude Code</strong> (updates itself)</summary>
+<summary><strong>Claude Code</strong> (tested)</summary>
 
 In Claude Code, type:
 
@@ -36,12 +41,17 @@ claude plugin marketplace add AshtonLu2006/shimlab-skills
 claude plugin install shimlab-skills@shimlab-skills
 ```
 
-Claude Code updates the plugin when it starts. For automatic updates from a private repository, set `GITHUB_TOKEN` in your shell. To update by hand, run `claude plugin marketplace update shimlab-skills`.
+To get updates, type `/plugin marketplace update shimlab-skills` in Claude Code.
+
+Automatic updates are off by default. To turn them on, type `/plugin`, open **Marketplaces**, and turn on auto-update for `shimlab-skills`. The automatic update uses the same git access as the install. A `GITHUB_TOKEN` variable alone is not sufficient.
 
 </details>
 
 <details>
-<summary><strong>Codex</strong> (updates itself)</summary>
+<summary><strong>Codex</strong> (untested)</summary>
+
+> [!WARNING]
+> This route is not tested yet. Tell Ashton if it works or fails.
 
 ```bash
 codex plugin marketplace add AshtonLu2006/shimlab-skills
@@ -51,7 +61,10 @@ codex plugin add shimlab-skills@shimlab-skills
 </details>
 
 <details>
-<summary><strong>Any other agent</strong> (Cursor, OpenCode, Gemini CLI and others; manual updates)</summary>
+<summary><strong>Any other agent</strong> (Cursor, OpenCode, Gemini CLI and others; untested)</summary>
+
+> [!WARNING]
+> This route is not tested yet. Tell Ashton if it works or fails.
 
 ```bash
 npx skills@latest add AshtonLu2006/shimlab-skills
@@ -62,7 +75,10 @@ When the installer asks which skills to take, include `setup-shimlab-skills`. To
 </details>
 
 <details>
-<summary><strong>Manual copy</strong> (no installer)</summary>
+<summary><strong>Manual copy</strong> (no installer; untested)</summary>
+
+> [!WARNING]
+> This route is not tested yet. Tell Ashton if it works or fails.
 
 ```bash
 git clone git@github.com:AshtonLu2006/shimlab-skills.git
@@ -106,4 +122,4 @@ These skills are made for **Obsidian**. The skills read and write plain Markdown
 
 ## For maintainers
 
-[AGENTS.md](AGENTS.md) has the rules for changes to this repository. After a change to a manifest, run `claude plugin validate . --strict`.
+[AGENTS.md](AGENTS.md) has the rules for changes to this repository. After a change to a manifest, run `claude plugin validate .`. The warning about `CLAUDE.md` is expected.
