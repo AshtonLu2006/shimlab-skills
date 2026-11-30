@@ -12,7 +12,7 @@ You give an arXiv id, an arXiv URL or a paper title. The skill finds the paper a
 ```
 
 - `<dest>` is your papers folder. You set it during setup.
-- `<field>` is the name of the primary arXiv category, for example `machine-learning`.
+- `<field>` is the name of the primary arXiv category. For example `machine-learning`.
 - The note has YAML frontmatter, the abstract, a source table and an embed of the PDF.
 
 Example frontmatter:
@@ -28,7 +28,7 @@ status: unprocessed
 tags: [machine-learning]
 ```
 
-The script reads metadata from arxiv.org first. If arxiv.org does not reply, it uses export.arxiv.org, then OpenAlex. The script uses the Python standard library only.
+The script reads metadata from arxiv.org first. If arxiv.org does not reply it uses export.arxiv.org and then OpenAlex. The script uses the Python standard library only.
 
 ## When to reach for it
 
@@ -36,15 +36,15 @@ The script reads metadata from arxiv.org first. If arxiv.org does not reply, it 
 - You remember only part of the title. Use a title search. Add `--relevance` to also search abstracts.
 - arXiv has a new version of a paper that you have. Use `--update`.
 
-Type `/getpaper 2006.16236`, or ask in your own words: "get the transformers are RNNs paper".
+Type `/getpaper 2006.16236` or ask in your own words: "get the transformers are RNNs paper".
 
 ## Common questions
 
-**Does it overwrite my files?** No. The script writes a marker comment into each note that it makes. It replaces a file only when it finds its own marker, or when you give `--force`.
+**Does it overwrite my files?** No. The script writes a marker comment into each note that it makes. It replaces a file only when it finds its own marker or when you give `--force`.
 
-**What if the paper is already in my notes?** The script finds the paper by its arXiv id, not by its filename. It tells you that the paper is already imported and stops.
+**What if the paper is already in my notes?** The script finds the paper by its arXiv id and not by its filename. It tells you that the paper is already imported and stops.
 
-**Can I choose the folder for one paper?** Yes. Give `--field NAME`. To send all papers of a category to one folder, add `field_map` to the config.
+**Can I choose the folder for one paper?** Yes. Give `--field NAME`. To send all papers of a category to one folder add `field_map` to the config.
 
 **Why does it ask before it writes?** The agent shows you the plan first. Nothing changes until you agree.
 
@@ -60,19 +60,19 @@ getpaper has one axis: **the destination**. This is where the note and the PDF g
 
 You set the destination in one of three ways. The first one that is set wins:
 
-1. The `--dest PATH` flag, for one run.
-2. The `$GETPAPER_DEST` environment variable, for one shell.
-3. The `"dest"` key in `~/.config/shimlab-skills/getpaper/config.json`, for always.
+1. The `--dest PATH` flag for one run.
+2. The `$GETPAPER_DEST` environment variable for one shell.
+3. The `"dest"` key in `~/.config/shimlab-skills/getpaper/config.json` for always.
 
-If none is set, the script stops and tells you what to do.
+If none is set the script stops and tells you what to do.
 
 Other config keys:
 
 | Key | Default | Use |
 |---|---|---|
 | `embed` | `wikilink` | `wikilink` writes `![[file.pdf]]` (Obsidian). `markdown` writes `![file.pdf](attachments/file.pdf)` (all editors). |
-| `field_map` | none | Send an arXiv category to a folder that you choose, for example `{"cs.LG": "deep-learning"}`. |
-| `tag_overrides` | none | Change a tag name, for example `{"computation-and-language": "nlp"}`. |
+| `field_map` | none | Send an arXiv category to a folder that you choose. For example `{"cs.LG": "deep-learning"}`. |
+| `tag_overrides` | none | Change a tag name. For example `{"computation-and-language": "nlp"}`. |
 | `pdf_warn_mb` | `25` | Show a warning for PDFs larger than this size. |
 | `contact` | none | An email address. OpenAlex gives faster replies to requests that have one. |
 
