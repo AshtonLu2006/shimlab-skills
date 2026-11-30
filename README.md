@@ -1,13 +1,14 @@
-# ShimLab Skills
+# Shim Lab Skills
 
-Agent skills for the Shim Group. Each skill teaches an AI agent (Claude Code, Codex, or any agent that reads `SKILL.md` files) to do one research task the same way each time.
+Agent skills for the Shim Group. Each skill teaches an AI agent (Claude Code, Codex, or any agent that reads `SKILL.md` files) to do a particular research task.
+*Note: This is currently a work in progress and just a few skills that I thought may be helpful out of the box, please let me know via MS Teams if there are any bugs/suggested improvements you have for the skills - always eager to hear about more suggested improvements!*
 
 | Skill | What it does | Type |
 |---|---|---|
 | [`slides`](skills/slides/README.md) | Makes a slide deck (HTML and PDF) from a Markdown note. 13 templates, a check of each slide, and a fix loop. | `/slides <note>` |
 | [`meeting-notes`](skills/meeting-notes/README.md) | Makes structured meeting notes in Notion from a transcript (Wispr Flow, or a transcript file). | `/meeting-notes <meeting>` |
 | [`getpaper`](skills/getpaper/README.md) | Imports an arXiv paper into your notes as a Markdown note and a PDF. | `/getpaper <arXiv id or title>` |
-| [`setup-shimlab-skills`](skills/setup-shimlab-skills/SKILL.md) | Asks you some questions, then configures the other skills. | `/setup-shimlab-skills` |
+| [`setup-shimlab-skills`](skills/setup-shimlab-skills/SKILL.md) | Setup of the GitHub Repo, asks you some questions then configures the other skills. | `/setup-shimlab-skills` |
 
 You can also ask in your own words, for example "make slides from my group meeting note". The agent then selects the correct skill.
 
