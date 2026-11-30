@@ -4,7 +4,7 @@ Turn a meeting transcript into structured notes in Notion. The agent sends each 
 
 ## What it does
 
-This is the workflow that Ashton uses every day:
+This is the workflow that I use every day:
 
 1. **Wispr Flow** records the meeting. Wispr Flow is an AI meeting note taker. It makes a transcript and a short summary.
 2. You type `/meeting-notes 24/11` or ask "file my meeting with Heejung from yesterday". The agent gets the transcript through the Wispr Flow connector.
@@ -16,7 +16,7 @@ This is the workflow that Ashton uses every day:
 
 Names that the transcriber hears wrong go into a **Corrections** table. You write the correct name in the `Verdict` column. On the next run the agent learns it. Then it corrects that name in all future meetings.
 
-A batch mode does the same for all meetings of the last 8 days with no approval step. You can run it from a scheduled routine.
+A batch mode does the same for all meetings of the last 8 days with no approval step. You can run it automatically each day. See [Run it automatically](#run-it-automatically-untested).
 
 ## What it looks like
 
@@ -27,6 +27,24 @@ The screenshots show an invented "Bob the Builder" setup. The skill made it from
 | ![Meeting Notes page with destinations, flags and corrections](docs/img/01-parent-page.jpg) **The Meeting Notes page.** It has the destinations, the Flags, the Corrections table with one open question, the Run Log and the index. | ![A destination page with two buckets](docs/img/02-destination-page.jpg) **A destination.** It has individual meetings (pages that you make before the meeting) and group meetings (pages that the agent makes). |
 | ![A meeting page, top](docs/img/03-meeting-page-top.jpg) **A meeting page.** "Discussion Plans" is your section. The agent does not change it. The agent fills "Wendy Feedback". | ![A meeting page, bottom](docs/img/04-meeting-page-bottom.jpg) **The same page.** It shows suggested changes, the next steps as to-dos and a link to the source. |
 | ![The meeting index](docs/img/05-index.jpg) **The index.** It has one row for each meeting. You tick `Verified` after you check a page. | ![The Run Log](docs/img/06-run-log.jpg) **The Run Log.** It has one entry for each run. The newest entry is at the top. |
+
+## Run it automatically (untested)
+
+I run batch mode every day at 9 am so my notes are ready before work starts. You can do the same. This part is not tested in the plugin yet.
+
+Batch mode files each meeting of the last 8 days that is not in the index yet. It does not wait for your approval. So read the Run Log and the Flags after each run.
+
+| Method | How | Needs |
+|---|---|---|
+| **Cloud schedule** (works when your computer is off) | In Claude Code type `/schedule` and ask for "every day at 9am run `/shimlab-skills:meeting-notes batch`". | The cloud agent cannot see your `~/.config` folder. Make your settings folder a private git repo. Tell the schedule to install this plugin, clone your settings repo and set `MEETING_NOTES_DATA` to it. Set `"git_push": true` in `config.json` so that new corrections come back to the repo. Connect Notion and Wispr Flow in claude.ai. |
+| **Your own computer** (cron or launchd) | Run the command below at 9 am. | Your computer must be on at 9 am. The command must be allowed to use the Notion and Wispr Flow tools. |
+
+```bash
+# crontab -e: every day at 09:00
+0 9 * * * claude -p "/shimlab-skills:meeting-notes batch" --allowedTools "mcp__claude_ai_Notion" "mcp__claude_ai_Wispr_Flow" "Read" "Edit"
+```
+
+If you use local transcript files you do not need the Wispr Flow tools.
 
 ## When to reach for it
 
@@ -56,7 +74,7 @@ The screenshots show an invented "Bob the Builder" setup. The skill made it from
 
 You can change the skill on three axes. Each axis has one document.
 
-| Axis | Ashton's setup | Change it in | Guide |
+| Axis | My setup | Change it in | Guide |
 |---|---|---|---|
 | 1. **Where the transcript comes from** | Wispr Flow connector | `sources/` (add an adapter) and `"source"` in config | [docs/source.md](docs/source.md) |
 | 2. **How the notes are written** | Routing by title, grounding, completeness pass, ASD-STE100 wording and the corrections loop | your `conventions/<destination>.md` and `references/<destination>/` | [docs/processing.md](docs/processing.md) |
