@@ -2,7 +2,7 @@
 
 A **sink** is the place where the skill writes the notes. The included sink is Notion: [`sinks/notion.md`](../sinks/notion.md).
 
-## Ashton's setup (Notion)
+## My setup (Notion)
 
 ```
 Meeting Notes

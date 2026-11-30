@@ -6,7 +6,7 @@ Agent skills for the Shim Group. Each skill teaches an AI agent (Claude Code, Co
 | Skill | What it does | Type |
 |---|---|---|
 | [`slides`](skills/slides/README.md) | Makes a slide deck (HTML and PDF) from a Markdown note. 13 templates, a check of each slide and a fix loop. | `/slides <note>` |
-| [`meeting-notes`](skills/meeting-notes/README.md) | Makes structured meeting notes in Notion from a transcript (Wispr Flow or a transcript file). | `/meeting-notes <meeting>` |
+| [`meeting-notes`](skills/meeting-notes/README.md) | Makes structured meeting notes in Notion from a transcript (Wispr Flow or a transcript file). Can run each day on a schedule (untested). | `/meeting-notes <meeting>` |
 | [`getpaper`](skills/getpaper/README.md) | Imports an arXiv paper into your notes as a Markdown note and a PDF. | `/getpaper <arXiv id or title>` |
 | [`setup-shimlab-skills`](skills/setup-shimlab-skills/SKILL.md) | Setup of the GitHub Repo, asks you some questions then configures the other skills. | `/setup-shimlab-skills` |
 
@@ -45,7 +45,7 @@ Automatic updates are off by default. To turn them on type `/plugin`, open **Mar
 <summary><strong>Codex</strong> (untested)</summary>
 
 > [!WARNING]
-> This route is not tested yet. Tell Ashton if it works or fails.
+> This route is not tested yet. Tell me if it works or fails.
 
 ```bash
 codex plugin marketplace add AshtonLu2006/shimlab-skills
@@ -58,7 +58,7 @@ codex plugin add shimlab-skills@shimlab-skills
 <summary><strong>Any other agent</strong> (Cursor, OpenCode, Gemini CLI and others; untested)</summary>
 
 > [!WARNING]
-> This route is not tested yet. Tell Ashton if it works or fails.
+> This route is not tested yet. Tell me if it works or fails.
 
 ```bash
 npx skills@latest add AshtonLu2006/shimlab-skills
@@ -72,7 +72,7 @@ When the installer asks which skills to take include `setup-shimlab-skills`. To 
 <summary><strong>Manual copy</strong> (no installer; untested)</summary>
 
 > [!WARNING]
-> This route is not tested yet. Tell Ashton if it works or fails.
+> This route is not tested yet. Tell me if it works or fails.
 
 ```bash
 git clone https://github.com/AshtonLu2006/shimlab-skills.git
