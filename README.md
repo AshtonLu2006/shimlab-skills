@@ -1,3 +1,5 @@
+> **[Deprecated] Moved to [shimlab/claude-skills](https://github.com/shimlab/claude-skills).** This repo is archived.
+
 # Shim Lab Skills
 Version: As of 30/11/2026
 
